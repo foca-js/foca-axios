@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.3.1](https://github.com/foca-js/foca-axios/compare/v4.3.0...v4.3.1) (2026-12-06)
+
+
+### Bug Fixes
+
+* 兼容 axios 1.21+，避免快捷方法丢失 toRaw ([bc85fd8](https://github.com/foca-js/foca-axios/commit/bc85fd8c3a91fc0633bb2ca8c5c48d235505952f))
+
 # [4.3.0](https://github.com/foca-js/foca-axios/compare/v4.2.1...v4.3.0) (2025-05-13)
 
 

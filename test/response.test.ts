@@ -41,3 +41,21 @@ test('返回原始值', async () => {
     }
   `);
 });
+
+test('get/post 保留 toRaw（兼容 axios async 方法包装）', async () => {
+  mockAxios(200, 'ok');
+  const getPromise = axios.get('/keep-toraw');
+  expect(typeof getPromise.toRaw).toBe('function');
+  await expect(getPromise.toRaw()).resolves.toMatchObject({
+    data: 'ok',
+    statusCode: 200,
+  });
+
+  mockAxios(201, 'created');
+  const postPromise = axios.post('/keep-toraw', { a: 1 });
+  expect(typeof postPromise.toRaw).toBe('function');
+  await expect(postPromise.toRaw()).resolves.toMatchObject({
+    data: 'created',
+    statusCode: 201,
+  });
+});

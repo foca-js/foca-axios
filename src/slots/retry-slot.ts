@@ -126,7 +126,7 @@ export class RetrySlot {
 
     if (enable === false) return false;
     if (currentAttempt > maxAttempt) return false;
-    if (axios.isCancel(err)) return false;
+    if (axios.isCancel(err) || !axios.isAxiosError(err)) return false;
     if (
       // 当前请求主动设置了重试配置，则必须忽略method判断
       config.retry === undefined &&

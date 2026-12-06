@@ -96,16 +96,17 @@ export class ThrottleSlot {
       return thread
         .then((response) => cloneResponse(response, config))
         .catch((err: AxiosError | Cancel) => {
+          if (axios.isCancel(err) || !axios.isAxiosError(err)) {
+            return Promise.reject(err);
+          }
           return Promise.reject(
-            axios.isCancel(err)
-              ? err
-              : new AxiosError(
-                  err.message,
-                  err.code,
-                  config,
-                  err.request,
-                  err.response ? cloneResponse(err.response, config) : void 0,
-                ),
+            new AxiosError(
+              err.message,
+              err.code,
+              config,
+              err.request,
+              err.response ? cloneResponse(err.response, config) : void 0,
+            ),
           );
         });
     }
